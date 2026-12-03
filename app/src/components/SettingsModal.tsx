@@ -81,6 +81,7 @@ interface SettingsModalProps {
   onCheckUpdates: () => void;
   onOpenSource: () => void;
   onOpenAuthorProject: () => void;
+  storeEdition?: boolean;
   contextMenuStatus?: ContextMenuStatus;
   contextMenuBusy?: boolean;
   onContextMenuChange?: (enabled: boolean) => void;
@@ -216,6 +217,7 @@ export function SettingsModal({
   onCheckUpdates,
   onOpenSource,
   onOpenAuthorProject,
+  storeEdition = false,
   contextMenuStatus = { supported: false, enabled: false },
   contextMenuBusy = false,
   onContextMenuChange,
@@ -393,7 +395,7 @@ export function SettingsModal({
                     checked={settings.showLineNumbers}
                     onChange={(value) => onChange({ showLineNumbers: value })}
                   />
-                  {contextMenuStatus.supported && (
+                  {!storeEdition && contextMenuStatus.supported && (
                     <SettingToggle
                       title={t("contextMenuIntegration")}
                       description={t("contextMenuDescription")}
@@ -651,14 +653,16 @@ export function SettingsModal({
                   </section>
                 </div>
 
-                <section className="about-update-card" aria-labelledby="about-update-title">
-                  <div className="about-update-icon"><ArrowsClockwise size={22} /></div>
-                  <div>
-                    <h4 id="about-update-title">{t("updates")}</h4>
-                    <p aria-live="polite">{checkingForUpdates ? t("checkingUpdates") : updateCheckStatus === "latest" ? t("latestVersion") : updateCheckStatus === "failed" ? t("updateCheckFailed") : t("updateReadyDescription")}</p>
-                  </div>
-                  <button type="button" className="button-secondary" disabled={checkingForUpdates} onClick={onCheckUpdates}>{checkingForUpdates ? t("checkingUpdates") : t("checkUpdates")}</button>
-                </section>
+                {!storeEdition && (
+                  <section className="about-update-card" aria-labelledby="about-update-title">
+                    <div className="about-update-icon"><ArrowsClockwise size={22} /></div>
+                    <div>
+                      <h4 id="about-update-title">{t("updates")}</h4>
+                      <p aria-live="polite">{checkingForUpdates ? t("checkingUpdates") : updateCheckStatus === "latest" ? t("latestVersion") : updateCheckStatus === "failed" ? t("updateCheckFailed") : t("updateReadyDescription")}</p>
+                    </div>
+                    <button type="button" className="button-secondary" disabled={checkingForUpdates} onClick={onCheckUpdates}>{checkingForUpdates ? t("checkingUpdates") : t("checkUpdates")}</button>
+                  </section>
+                )}
 
                 <div className="about-footer">
                   <p>{t("privacy")}</p>

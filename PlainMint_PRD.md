@@ -871,6 +871,7 @@ PlainMint 使用 CodeMirror 6 作为编辑器内核，但不以“把编辑器�
 
 - Windows NSIS 安装器提供可选文件关联：`.txt` 首次安装默认勾选，Markdown、日志、配置、结构化数据及数据/查询格式按组选择。
 - 安装器将所选格式注册到 Windows“打开方式”和默认应用能力列表，不改写系统默认应用，也不在安装结束后自动打开系统设置。用户可手动选择默认应用。
+- Microsoft Store MSIX 通过包清单注册 `.txt`、`.md`、`.log`、`.ini`、`.conf`、`.properties`、`.json`、`.xml`、`.yaml`、`.yml`、`.csv` 和 `.sql`，不静默接管系统默认应用；商店版不提供基于注册表的全局资源管理器右键菜单开关。
 - PlainMint 使用单实例处理系统打开请求。已有实例时，新请求中的有效文件转入现有窗口并聚焦；多文件按参数顺序打开，已打开文件只激活现有 Tab。
 - 被动更新沿用已保存的关联选择，旧版本升级时不静默新增关联；卸载仅移除 PlainMint 自身的处理程序注册，不覆盖用户后来选择的默认程序。
 - 绿色版不写入文件关联注册表；macOS 本轮不增加安装时关联选项。
@@ -1954,6 +1955,8 @@ src/
 必须提供：
 
 - NSIS EXE 安装包与绿色版 ZIP。
+- 用于 Microsoft Store Partner Center 提交的 MSIX 包；清单身份必须匹配已预留的 `Sunky.PlainMint`、`CN=974DA2D2-9F3E-4E4C-BD31-E9354CCB210` 与发布者显示名 `Sunky`。
+- MSIX 版本采用四段数字（应用语义版本 `主.次.修订` 对应 `主.次.修订.0`）；包内声明文本文件关联且不静默更改默认应用。商店版更新交由 Microsoft Store 管理，不显示 GitHub 安装包更新入口。
 - x64 架构。
 - NSIS 更新签名、`latest.json` 与应用内安全更新。
 - Authenticode 代码签名，减少系统安全警告。

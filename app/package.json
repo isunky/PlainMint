@@ -19,7 +19,8 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "build:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1"
+    "build:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1",
+    "build:msix": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-msix.ps1"
   },
   "dependencies": {
     "@codemirror/commands": "^6.8.1",

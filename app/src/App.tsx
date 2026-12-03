@@ -3538,6 +3538,7 @@ export function App() {
           onCheckUpdates={() => void requestUpdateCheck()}
           onOpenSource={() => void showSourceCode()}
           onOpenAuthorProject={() => void showAuthorProject()}
+          storeEdition={import.meta.env.VITE_APP_CHANNEL === "microsoft-store"}
           contextMenuStatus={contextMenuStatus}
           contextMenuBusy={contextMenuBusy}
           onContextMenuChange={(enabled) => void changeContextMenu(enabled)}

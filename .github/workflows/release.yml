@@ -146,6 +146,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./app/scripts/build-windows.ps1 -PackageOnly
+      - name: Build Microsoft Store MSIX
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./app/scripts/build-msix.ps1
       - name: Publish normalized Windows package set
         if: runner.os == 'Windows'
         shell: pwsh
@@ -154,6 +158,6 @@ jobs:
         run: |
           $tag = "v${{ needs.version.outputs.value }}"
           $assets = Get-ChildItem ./artifacts/windows -File | Where-Object {
-            $_.Name -eq 'SHA256SUMS.txt' -or $_.Name -like '*_portable.zip'
+            $_.Name -eq 'SHA256SUMS.txt' -or $_.Name -like '*_portable.zip' -or $_.Name -like '*_store.msix'
           } | Select-Object -ExpandProperty FullName
           gh release upload $tag @assets --clobber

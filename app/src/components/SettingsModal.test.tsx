@@ -176,6 +176,24 @@ describe("settings runtime controls", () => {
     expect(handlers.onOpenAuthorProject).toHaveBeenCalledOnce();
   });
 
+  it("leaves updates to Microsoft Store and hides registry context-menu integration in Store builds", () => {
+    render(<SettingsModal
+      settings={{ ...defaultSettings }}
+      directoryChecks={{ defaultSaveFolder: { status: "idle" }, cloudSyncFolder: { status: "idle" } }}
+      applying={false}
+      canApply
+      storeEdition
+      contextMenuStatus={{ supported: true, enabled: false }}
+      {...handlers}
+    />);
+
+    expect(screen.queryByRole("switch", { name: "File Explorer context menu" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "About" }));
+    expect(screen.queryByRole("button", { name: "Check for updates" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Source code" })).toBeInTheDocument();
+  });
+
   it("stages a custom plain-text template until settings are applied", () => {
     render(<SettingsModal
       settings={{ ...defaultSettings }}

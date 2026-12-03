@@ -103,11 +103,15 @@ Windows 可在仓库根目录双击 `build-windows.cmd`，生成 NSIS EXE 安装
 
 On Windows, double-click `build-windows.cmd` in the repository root to produce an NSIS EXE installer plus a portable ZIP in `artifacts/windows`.
 
+在 `app` 目录运行 `npm run build:msix`，可生成用于 Partner Center 提交的 MSIX（需要 Windows SDK/MakeAppx）。商店版 MSIX 不带个人证书签名，由 Microsoft Store 发布时签名；商店版更新由 Microsoft Store 管理。
+
+Run `npm run build:msix` from `app` to create an MSIX for Partner Center (Windows SDK/MakeAppx required). The Store package is unsigned and is signed by Microsoft Store when published; Store builds receive updates through Microsoft Store.
+
 ### 发布 / Release
 
-在 GitHub Actions 中手动运行 **Release**，并选择 `patch`、`minor` 或 `major`。工作流会自动推算下一版本号，随后构建并发布 Windows 与 macOS 安装包。
+在 GitHub Actions 中手动运行 **Release**，并选择 `patch`、`minor` 或 `major`。工作流会自动推算下一版本号，随后构建并发布 Windows NSIS/绿色版、商店提交用 MSIX 与 macOS 安装包。
 
-Run **Release** manually in GitHub Actions and choose `patch`, `minor`, or `major`. The workflow calculates the next version and publishes Windows and macOS installers.
+Run **Release** manually in GitHub Actions and choose `patch`, `minor`, or `major`. The workflow calculates the next version and publishes the Windows NSIS/portable packages, a Store-submission MSIX, and macOS installers.
 
 </details>
 

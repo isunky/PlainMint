@@ -2,8 +2,8 @@
 
 > 管理方式：按实现状态维护的唯一待办清单
 > 对应需求：[`PlainMint_PRD.md`](PlainMint_PRD.md)
-> 更新日期：2026-10-23
-> 当前基线：`v0.6.0`
+> 更新日期：2026-12-03
+> 当前基线：`v0.7.0`
 
 ---
 
@@ -98,6 +98,15 @@
 - [ ] **TODO-R06｜正式发布信任链**
   PRD：§18、§25.1、§25.2
   完成条件：配置 Windows Authenticode、macOS Developer ID 与公证；验证安装和升级时的系统信任提示符合发布要求。
+
+- [x] **TODO-Q04｜Microsoft Store MSIX 构建通道**
+  PRD：§8.14.1、§25.1、§25.3、§25.4
+  已完成：Windows SDK MakeAppx 构建 Store 专用 MSIX；身份、四段版本和资源图标由脚本校验；文件类型通过清单注册且不静默接管默认应用；商店版隐藏 GitHub 更新与注册表右键菜单设置；Release 工作流发布 MSIX。
+  实现：本提交；验证：`npm run check`、`npm run build:msix`、MakeAppx 打包与解包校验。
+
+- [ ] **TODO-U04｜Microsoft Store 安装与认证验收**
+  PRD：§25.1、§25.3
+  完成条件：在 Partner Center 上传当前 MSIX 并通过包验证/认证；从商店安装后验证冷启动、文件打开关联、读写任意用户选择目录、OneDrive 工作区、商店更新及卸载数据行为；覆盖目标 Windows 上缺少 WebView2 运行时的安装与启动路径。
 
 ## 候选项：V1.1 及以后
 
