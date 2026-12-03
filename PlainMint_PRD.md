@@ -1955,7 +1955,7 @@ src/
 必须提供：
 
 - NSIS EXE 安装包与绿色版 ZIP。
-- 用于 Microsoft Store Partner Center 提交的 MSIX 包；清单身份必须匹配已预留的 `Sunky.PlainMint`、`CN=974DA2D2-9F3E-4E4C-BD31-E9354CCB210` 与发布者显示名 `Sunky`。
+- 用于 Microsoft Store Partner Center 提交的 MSIX 包；清单身份必须匹配已预留的 `Sunky.PlainMint`、`CN=974DA2D2-9F3E-4E4C-BD31-E93F54CCB210` 与发布者显示名 `Sunky`。
 - MSIX 版本采用四段数字（应用语义版本 `主.次.修订` 对应 `主.次.修订.0`）；包内声明文本文件关联且不静默更改默认应用。商店版更新交由 Microsoft Store 管理，不显示 GitHub 安装包更新入口。
 - x64 架构。
 - NSIS 更新签名、`latest.json` 与应用内安全更新。

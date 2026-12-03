@@ -8,7 +8,7 @@
   IgnorableNamespaces="uap desktop desktop2 rescap">
   <Identity
     Name="Sunky.PlainMint"
-    Publisher="CN=974DA2D2-9F3E-4E4C-BD31-E9354CCB210"
+    Publisher="CN=974DA2D2-9F3E-4E4C-BD31-E93F54CCB210"
     Version="__PACKAGE_VERSION__"
     ProcessorArchitecture="__PACKAGE_ARCHITECTURE__" />
   <Properties>

@@ -182,7 +182,7 @@ try {
     [xml]$ParsedManifest = $ManifestText
     $Identity = $ParsedManifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Identity']")
     if ($Identity.GetAttribute("Name") -ne "Sunky.PlainMint" -or
-        $Identity.GetAttribute("Publisher") -ne "CN=974DA2D2-9F3E-4E4C-BD31-E9354CCB210" -or
+        $Identity.GetAttribute("Publisher") -ne "CN=974DA2D2-9F3E-4E4C-BD31-E93F54CCB210" -or
         $Identity.GetAttribute("Version") -ne $PackageVersion -or
         $Identity.GetAttribute("ProcessorArchitecture") -ne $PackageArchitecture) {
         throw "The generated package identity does not match the Microsoft Store product identity."
@@ -195,7 +195,7 @@ try {
     [xml]$UnpackedManifest = Get-Content -LiteralPath (Join-Path $ValidationRoot "AppxManifest.xml") -Raw
     $UnpackedIdentity = $UnpackedManifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Identity']")
     if ($UnpackedIdentity.GetAttribute("Name") -ne "Sunky.PlainMint" -or
-        $UnpackedIdentity.GetAttribute("Publisher") -ne "CN=974DA2D2-9F3E-4E4C-BD31-E9354CCB210" -or
+        $UnpackedIdentity.GetAttribute("Publisher") -ne "CN=974DA2D2-9F3E-4E4C-BD31-E93F54CCB210" -or
         $UnpackedIdentity.GetAttribute("Version") -ne $PackageVersion) {
         throw "The packaged MSIX does not contain the expected Store identity."
     }
