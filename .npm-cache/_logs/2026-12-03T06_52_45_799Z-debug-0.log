@@ -1,0 +1,24 @@
+0 verbose cli D:\Program Files\nodejs\node.exe C:\Users\HB-Sunky-Plus\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.15.0
+2 info using node@v26.13.0
+3 silly config load:file:C:\Users\HB-Sunky-Plus\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:D:\AICode\PlainMint\app\.npmrc
+5 silly config load:file:C:\Users\HB-Sunky-Plus\.npmrc
+6 silly config load:file:D:\AICode\PlainMint\app\etc\npmrc
+7 verbose title npm run build:msix
+8 verbose argv "--prefix" "app" "run" "build:msix"
+9 verbose logfile logs-max:10 dir:D:\AICode\PlainMint\.npm-cache\_logs\2026-12-03T06_52_45_799Z-
+10 verbose logfile D:\AICode\PlainMint\.npm-cache\_logs\2026-12-03T06_52_45_799Z-debug-0.log
+11 silly logfile done cleaning log files
+12 http fetch GET 200 https://registry.npmjs.org/npm 945ms
+13 verbose cwd D:\AICode\PlainMint
+14 verbose os Windows_NT 10.0.26300
+15 verbose node v26.13.0
+16 verbose npm  v11.15.0
+17 notice
+17 notice New major version of npm available! 11.15.0 -> 12.2.3
+17 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+17 notice To update run: npm install -g npm@12.2.3
+17 notice  { force: true, Symbol(proc-log.meta): true }
+18 verbose exit 0
+19 info ok
