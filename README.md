@@ -107,6 +107,10 @@ On Windows, double-click `build-windows.cmd` in the repository root to produce a
 
 Run `npm run build:msix` from `app` to create an MSIX for Partner Center (Windows SDK/MakeAppx required). The Store package is unsigned and is signed by Microsoft Store when published; Store builds receive updates through Microsoft Store.
 
+只需构建商店包时，在 GitHub **Actions → Microsoft Store → Run workflow** 选择分支或标签，构建完成后从 **Artifacts** 下载 `plainmint-windows-x64-store-msix`，解压后将 `.msix` 上传至 Partner Center。
+
+For a standalone Store build, select a branch or tag under **Actions → Microsoft Store → Run workflow**. Download `plainmint-windows-x64-store-msix` from **Artifacts**, then extract and upload the `.msix` to Partner Center.
+
 ### 发布 / Release
 
 在 GitHub Actions 中手动运行 **Release**，并选择 `patch`、`minor` 或 `major`。工作流会自动推算下一版本号，随后构建并发布 Windows NSIS/绿色版、商店提交用 MSIX 与 macOS 安装包。
